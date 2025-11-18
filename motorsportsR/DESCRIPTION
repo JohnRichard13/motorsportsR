@@ -1,0 +1,15 @@
+Package: motorsportsR
+Type: Package
+Title: Tools for Motorsports Performance Analytics
+Version: 0.1.0
+Author: John Patrick Richard
+Maintainer: John Patrick Richard <jprichard14@usf.edu>
+Description: Provides the tools to analyze vehicle efficiency and engine performance using the mtcars dataset.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+VignetteBuilder: knitr
+Suggests: knitr, rmarkdown
+Depends: 
+    R (>= 3.5)
+RoxygenNote: 7.3.3

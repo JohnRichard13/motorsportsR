@@ -1,0 +1,89 @@
+---
+title: "motorsportsR-guide"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{motorsportsR-guide}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+
+```{r setup, include = FALSE}
+devtools::load_all()
+data("raceCars")
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+## Introduction
+
+`motorsportsR` is a package for analyzing motorsports performance using the `raceCars` dataset. It includes functions to calculate race efficiency, identify the best car, classify engines, and create S3 raceCar objects.
+
+## Library and Dataset
+
+Here we load and preview the dataset:
+
+```{r}
+
+head(raceCars)
+
+```
+
+## Find the Best Car
+
+Here we use the `best_car()` function to identify the car with the highest power-to-weight ratio:
+
+```{r}
+
+best_car()
+
+```
+
+## Classify the Engines
+
+Here we classify the cars based on cylinder count with `classify_engine()`:
+
+```{r}
+
+classify_engine()
+
+```
+
+## Race Efficiency
+
+Here we calculate the race efficiency scores using `race_efficiency()`:
+
+```{r}
+
+eff <- race_efficiency()
+head(eff)
+
+
+# This identifies the most efficient car
+rownames(raceCars)[which.max(eff)]
+
+     
+```
+
+## S3 raceCar Object
+
+Here we create an S3 object representing a car:
+```{r}
+mycar <- motorsports_classes("Ferrari F8", 710, 3.0, 10.2)
+mycar
+```
+
+## Plot Performance
+
+
+```{r, eval=TRUE}
+
+plot_performance()
+
+```
+
+## Conclusion
+
+This vignette demonstrates how `motorsportsR` can be used to explore and analyze vehicle performance metrics. Users can calculate efficiency scores, identify the best car, classify engines, create S3 objects, and visualize performance if it is included in the plot function. 
